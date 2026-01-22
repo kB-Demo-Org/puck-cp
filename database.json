@@ -2,134 +2,237 @@
   "/": {
     "root": {
       "props": {
-        "title": "Haz"
+        "title": "Content Publisher Demo"
       }
     },
     "content": [
       {
-        "type": "HeadingBlock",
+        "type": "HeroBlock",
         "props": {
-          "title": "Edit this page by adding /edit to the end of the URL",
-          "id": "HeadingBlock-1694032984497"
+          "title": "Content Publisher + Puck Editor",
+          "description": "A powerful combination of Pantheon's headless CMS with Puck's visual page builder. Create, manage, and publish content with ease.",
+          "buttonText": "View Articles",
+          "buttonLink": "/articles",
+          "alignment": "center",
+          "background": "gradient",
+          "id": "hero-1"
         }
       },
       {
-        "type": "ContentPublisherBlock",
+        "type": "SectionBlock",
         "props": {
-          "article": {
-            "__typename": "Article",
-            "id": "1zfFHIHHRXhucVfyJc4hyhQTHT2HAXhobX3avZ2zPCyY",
-            "title": "The Hazers",
-            "siteId": "Hb5wmJiWkamV52CMeBn2",
-            "tags": null,
-            "metadata": {
-              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6e641795-17d9-44a1-b73e-79ea07dc91e3",
-              "slug": "the-hazers"
+          "background": "light",
+          "paddingY": "lg",
+          "id": "section-features"
+        },
+        "zones": {
+          "section-content": [
+            {
+              "type": "HeadingBlock",
+              "props": {
+                "title": "Features",
+                "level": "h2",
+                "alignment": "center",
+                "id": "heading-features"
+              }
             },
-            "publishedDate": 1761685024384,
-            "publishingLevel": "PRODUCTION",
-            "contentType": "TREE_PANTHEON_V2",
-            "updatedAt": 1761685024384,
-            "previewActiveUntil": 1761685621530,
-            "snippet": "The **Hazers** are a gray and white team that originated in [](https://jellesmarbleruns.fandom.com/wiki/Marble_League_2018)[Marble League 2018](https://jellesmarbleruns.fandom.com/wiki/Marble_League_2018) and are currently represented by [](https://jelles"
-          },
-          "id": "ContentPublisherBlock-ecdbd93f-6547-4810-bf1b-338b07b51a1d"
+            {
+              "type": "SpacerBlock",
+              "props": {
+                "height": "md",
+                "id": "spacer-1"
+              }
+            },
+            {
+              "type": "GridBlock",
+              "props": {
+                "columns": "3",
+                "gap": "lg",
+                "id": "grid-features"
+              },
+              "zones": {
+                "grid-items": [
+                  {
+                    "type": "CalloutBlock",
+                    "props": {
+                      "title": "Visual Editor",
+                      "content": "Build pages visually with drag-and-drop components. No code required.",
+                      "type": "info",
+                      "icon": true,
+                      "id": "callout-1"
+                    }
+                  },
+                  {
+                    "type": "CalloutBlock",
+                    "props": {
+                      "title": "Headless CMS",
+                      "content": "Manage content in Pantheon Content Publisher and display it anywhere.",
+                      "type": "success",
+                      "icon": true,
+                      "id": "callout-2"
+                    }
+                  },
+                  {
+                    "type": "CalloutBlock",
+                    "props": {
+                      "title": "Rich Components",
+                      "content": "16 pre-built components for layouts, content, and media.",
+                      "type": "warning",
+                      "icon": true,
+                      "id": "callout-3"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
-        "type": "ContentPublisherBlock",
+        "type": "SectionBlock",
         "props": {
-          "article": {
-            "__typename": "Article",
-            "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
-            "title": "Marble League History",
-            "siteId": "Hb5wmJiWkamV52CMeBn2",
-            "tags": null,
-            "metadata": {
-              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
-              "slug": "marble-league-history"
+          "background": "none",
+          "paddingY": "lg",
+          "id": "section-articles"
+        },
+        "zones": {
+          "section-content": [
+            {
+              "type": "HeadingBlock",
+              "props": {
+                "title": "Recent Articles",
+                "level": "h2",
+                "alignment": "left",
+                "id": "heading-articles"
+              }
             },
-            "publishedDate": 1761747717125,
-            "publishingLevel": "PRODUCTION",
-            "contentType": "TREE_PANTHEON_V2",
-            "updatedAt": 1761747717125,
-            "previewActiveUntil": 1761748297075,
-            "snippet": "The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"
-          },
-          "renderMode": "title",
-          "id": "ContentPublisherBlock-cb16bb1c-eff1-4121-8240-451b908f1048"
+            {
+              "type": "TextBlock",
+              "props": {
+                "content": "Explore articles from Content Publisher, rendered with custom styling and layouts.",
+                "size": "lg",
+                "alignment": "left",
+                "color": "muted",
+                "id": "text-articles"
+              }
+            },
+            {
+              "type": "SpacerBlock",
+              "props": {
+                "height": "md",
+                "id": "spacer-2"
+              }
+            },
+            {
+              "type": "GridBlock",
+              "props": {
+                "columns": "2",
+                "gap": "lg",
+                "id": "grid-articles"
+              },
+              "zones": {
+                "grid-items": [
+                  {
+                    "type": "ContentPublisherBlock",
+                    "props": {
+                      "article": {
+                        "__typename": "Article",
+                        "id": "1zfFHIHHRXhucVfyJc4hyhQTHT2HAXhobX3avZ2zPCyY",
+                        "title": "The Hazers",
+                        "siteId": "Hb5wmJiWkamV52CMeBn2",
+                        "tags": null,
+                        "metadata": {
+                          "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6e641795-17d9-44a1-b73e-79ea07dc91e3",
+                          "slug": "the-hazers"
+                        },
+                        "publishedDate": 1761685024384,
+                        "publishingLevel": "PRODUCTION",
+                        "contentType": "TREE_PANTHEON_V2",
+                        "updatedAt": 1761685024384,
+                        "previewActiveUntil": 1761685621530,
+                        "snippet": "The **Hazers** are a gray and white team that originated in Marble League 2018 and are currently represented by..."
+                      },
+                      "renderMode": "card",
+                      "id": "article-1"
+                    }
+                  },
+                  {
+                    "type": "ContentPublisherBlock",
+                    "props": {
+                      "article": {
+                        "__typename": "Article",
+                        "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
+                        "title": "Marble League History",
+                        "siteId": "Hb5wmJiWkamV52CMeBn2",
+                        "tags": null,
+                        "metadata": {
+                          "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
+                          "slug": "marble-league-history"
+                        },
+                        "publishedDate": 1761747717125,
+                        "publishingLevel": "PRODUCTION",
+                        "contentType": "TREE_PANTHEON_V2",
+                        "updatedAt": 1761747717125,
+                        "previewActiveUntil": 1761748297075,
+                        "snippet": "The Marble League started out as the Knikkegen Marble League, a marble sports competition founded by..."
+                      },
+                      "renderMode": "card",
+                      "id": "article-2"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "type": "SpacerBlock",
+              "props": {
+                "height": "lg",
+                "id": "spacer-3"
+              }
+            },
+            {
+              "type": "ButtonBlock",
+              "props": {
+                "text": "View All Articles",
+                "link": "/articles",
+                "variant": "primary",
+                "size": "lg",
+                "alignment": "center",
+                "id": "button-articles"
+              }
+            }
+          ]
         }
       },
       {
-        "type": "ContentPublisherBlock",
+        "type": "DividerBlock",
         "props": {
-          "article": {
-            "__typename": "Article",
-            "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
-            "title": "Marble League History",
-            "siteId": "Hb5wmJiWkamV52CMeBn2",
-            "tags": null,
-            "metadata": {
-              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
-              "slug": "marble-league-history"
-            },
-            "publishedDate": 1761747717125,
-            "publishingLevel": "PRODUCTION",
-            "contentType": "TREE_PANTHEON_V2",
-            "updatedAt": 1761747717125,
-            "previewActiveUntil": 1761748297075,
-            "snippet": "The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"
-          },
-          "renderMode": "link",
-          "id": "ContentPublisherBlock-9db6cd12-ef82-4472-a8d9-509287f30852"
+          "style": "solid",
+          "width": "full",
+          "color": "light",
+          "id": "divider-1"
         }
       },
       {
-        "type": "ContentPublisherBlock",
+        "type": "SectionBlock",
         "props": {
-          "article": {
-            "__typename": "Article",
-            "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
-            "title": "Marble League History",
-            "siteId": "Hb5wmJiWkamV52CMeBn2",
-            "tags": null,
-            "metadata": {
-              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
-              "slug": "marble-league-history"
-            },
-            "publishedDate": 1761747717125,
-            "publishingLevel": "PRODUCTION",
-            "contentType": "TREE_PANTHEON_V2",
-            "updatedAt": 1761747717125,
-            "previewActiveUntil": 1761748297075,
-            "snippet": "The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"
-          },
-          "renderMode": "preview",
-          "id": "ContentPublisherBlock-2a0430af-a61c-4f79-979f-59e71a4db7ce"
-        }
-      },
-      {
-        "type": "ContentPublisherBlock",
-        "props": {
-          "article": {
-            "__typename": "Article",
-            "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
-            "title": "Marble League History",
-            "siteId": "Hb5wmJiWkamV52CMeBn2",
-            "tags": null,
-            "metadata": {
-              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
-              "slug": "marble-league-history"
-            },
-            "publishedDate": 1761747717125,
-            "publishingLevel": "PRODUCTION",
-            "contentType": "TREE_PANTHEON_V2",
-            "updatedAt": 1761747717125,
-            "previewActiveUntil": 1761748297075,
-            "snippet": "The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"
-          },
-          "renderMode": "fullBody",
-          "id": "ContentPublisherBlock-4db8cf8f-9b61-46fc-90fc-99fa39527569"
+          "background": "none",
+          "paddingY": "md",
+          "id": "section-footer"
+        },
+        "zones": {
+          "section-content": [
+            {
+              "type": "TextBlock",
+              "props": {
+                "content": "Built with Pantheon Content Publisher, Puck Editor, and Next.js. Edit this page by adding /edit to the URL.",
+                "size": "sm",
+                "alignment": "center",
+                "color": "muted",
+                "id": "text-footer"
+              }
+            }
+          ]
         }
       }
     ],
@@ -150,6 +253,7 @@
           "buttonText": "View Articles",
           "buttonLink": "/articles",
           "alignment": "center",
+          "background": "gradient",
           "id": "HeroBlock-test-1"
         }
       },
@@ -159,6 +263,7 @@
           "content": "This is a TextBlock component test with medium size and left alignment.",
           "size": "base",
           "alignment": "left",
+          "color": "default",
           "id": "TextBlock-test-1"
         }
       },
