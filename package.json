@@ -8,6 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
+    "@pantheon-systems/pcc-react-sdk": "^5.1.1",
     "@puckeditor/core": "^0.21.0",
     "classnames": "^2.3.2",
     "next": "^16.0.8",
