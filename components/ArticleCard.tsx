@@ -10,21 +10,6 @@ interface ArticleCardProps {
   showImage?: boolean;
 }
 
-// Helper function to strip HTML/markdown from text
-function stripMarkdown(text: string): string {
-  return text
-    .replace(/<[^>]*>/g, '') // Remove HTML tags
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // Convert [text](url) to text
-    .replace(/\*\*([^*]+)\*\*/g, '$1') // Remove bold **text**
-    .replace(/__([^_]+)__/g, '$1') // Remove bold __text__
-    .replace(/\*([^*]+)\*/g, '$1') // Remove italic *text*
-    .replace(/_([^_]+)_/g, '$1') // Remove italic _text_
-    .replace(/`([^`]+)`/g, '$1') // Remove code `text`
-    .replace(/\n/g, ' ') // Replace newlines with spaces
-    .replace(/\s+/g, ' ') // Collapse multiple spaces
-    .trim();
-}
-
 export default function ArticleCard({
   id,
   title,
@@ -32,7 +17,8 @@ export default function ArticleCard({
   imageUrl,
   showImage = true,
 }: ArticleCardProps) {
-  const cleanSnippet = snippet ? stripMarkdown(snippet) : '';
+  // snippet is pre-cleaned by the server component
+  const displaySnippet = snippet || '';
 
   return (
     <Link
@@ -83,7 +69,7 @@ export default function ArticleCard({
           >
             {title}
           </h2>
-          {cleanSnippet && (
+          {displaySnippet && (
             <p
               style={{
                 color: '#666',
@@ -92,8 +78,8 @@ export default function ArticleCard({
                 margin: 0,
               }}
             >
-              {cleanSnippet.substring(0, 150)}
-              {cleanSnippet.length > 150 ? '...' : ''}
+              {displaySnippet.substring(0, 150)}
+              {displaySnippet.length > 150 ? '...' : ''}
             </p>
           )}
         </div>

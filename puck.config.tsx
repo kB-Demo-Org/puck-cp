@@ -1,6 +1,8 @@
 import type { Config } from "@puckeditor/core";
 import Link from "next/link";
 import ArticleCard from "@/components/ArticleCard";
+import ArticleBody from "@/components/ArticleBody";
+import { stripMarkdown } from "@/lib/utils/stripMarkdown";
 
 type Props = {
   HeadingBlock: { title: string };
@@ -14,7 +16,7 @@ type Props = {
         slug?: string;
       } | null;
     } | null;
-    renderMode: "card" | "title" | "link" | "preview";
+    renderMode: "card" | "title" | "link" | "preview" | "fullBody";
   };
 };
 
@@ -55,6 +57,7 @@ export const config: Config<Props> = {
             { label: "Title Only", value: "title" },
             { label: "Link", value: "link" },
             { label: "Preview", value: "preview" },
+            { label: "Full Body", value: "fullBody" },
           ],
         },
       },
@@ -73,21 +76,7 @@ export const config: Config<Props> = {
 
         const imageUrl = article.metadata?.image as string | undefined;
         const snippet = article.snippet || '';
-
-        // Helper to strip markdown
-        const stripMarkdown = (text: string) => {
-          return text
-            .replace(/<[^>]*>/g, '')
-            .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-            .replace(/\*\*([^*]+)\*\*/g, '$1')
-            .replace(/__([^_]+)__/g, '$1')
-            .replace(/\*([^*]+)\*/g, '$1')
-            .replace(/_([^_]+)_/g, '$1')
-            .replace(/`([^`]+)`/g, '$1')
-            .replace(/\n/g, ' ')
-            .replace(/\s+/g, ' ')
-            .trim();
-        };
+        const cleanSnippet = snippet ? stripMarkdown(snippet) : '';
 
         // Render based on mode
         if (renderMode === "title") {
@@ -119,7 +108,6 @@ export const config: Config<Props> = {
         }
 
         if (renderMode === "preview") {
-          const cleanSnippet = stripMarkdown(snippet);
           return (
             <div style={{ padding: 64 }}>
               <Link
@@ -130,14 +118,20 @@ export const config: Config<Props> = {
                   <h2 style={{ marginTop: 0, marginBottom: 12, fontSize: 28, fontWeight: 700 }}>
                     {article.title}
                   </h2>
-                  <p style={{ color: '#666', fontSize: 16, lineHeight: 1.6, margin: 0 }}>
-                    {cleanSnippet.substring(0, 200)}
-                    {cleanSnippet.length > 200 ? '...' : ''}
-                  </p>
+                  {cleanSnippet && (
+                    <p style={{ color: '#666', fontSize: 16, lineHeight: 1.6, margin: 0 }}>
+                      {cleanSnippet.substring(0, 200)}
+                      {cleanSnippet.length > 200 ? '...' : ''}
+                    </p>
+                  )}
                 </div>
               </Link>
             </div>
           );
+        }
+
+        if (renderMode === "fullBody") {
+          return <ArticleBody articleId={article.id} />;
         }
 
         // Default: card mode
@@ -146,7 +140,7 @@ export const config: Config<Props> = {
             <ArticleCard
               id={article.id}
               title={article.title}
-              snippet={snippet}
+              snippet={cleanSnippet}
               imageUrl={imageUrl}
             />
           </div>

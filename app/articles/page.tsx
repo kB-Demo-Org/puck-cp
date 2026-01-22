@@ -1,6 +1,7 @@
 import { pantheonClient, COLLECTION_ID } from '@/lib/pantheon-client';
 import { getArticles } from '@pantheon-systems/pcc-react-sdk/server';
 import ArticleCard from '@/components/ArticleCard';
+import { stripMarkdown } from '@/lib/utils/stripMarkdown';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ export default async function ArticlesPage() {
             key={article.id}
             id={article.id}
             title={article.title}
-            snippet={article.snippet}
+            snippet={article.snippet ? stripMarkdown(article.snippet) : undefined}
             imageUrl={article.metadata?.image as string | undefined}
           />
         ))}
