@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { pantheonClient, COLLECTION_ID } from '@/lib/pantheon-client';
-import { getArticles } from '@pantheon-systems/pcc-react-sdk';
+import { getArticles } from '@pantheon-systems/pcc-react-sdk/server';
 
 export async function GET(request: NextRequest) {
   try {

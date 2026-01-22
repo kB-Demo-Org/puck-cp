@@ -1,4 +1,4 @@
-import { PantheonClient } from '@pantheon-systems/pcc-react-sdk';
+import { PantheonClient } from '@pantheon-systems/pcc-react-sdk/server';
 
 export const pantheonClient = new PantheonClient({
   siteId: process.env.PCC_SITE_ID!,

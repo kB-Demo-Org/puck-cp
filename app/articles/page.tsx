@@ -1,5 +1,5 @@
 import { pantheonClient, COLLECTION_ID } from '@/lib/pantheon-client';
-import { getArticles } from '@pantheon-systems/pcc-react-sdk';
+import { getArticles } from '@pantheon-systems/pcc-react-sdk/server';
 import Link from 'next/link';
 import { Metadata } from 'next';
 
