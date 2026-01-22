@@ -1,7 +1,8 @@
 import type { Config } from "@puckeditor/core";
 import Link from "next/link";
 import ArticleCard from "@/components/ArticleCard";
-import ArticleBody from "@/components/ArticleBody";
+import ArticlesList from "@/app/articles/ArticlesList";
+import ArticleContent from "@/components/ArticleContent";
 import { stripMarkdown } from "@/lib/utils/stripMarkdown";
 
 type Props = {
@@ -80,6 +81,8 @@ type Props = {
     type: "info" | "warning" | "success" | "error";
     icon: boolean;
   };
+  ArticlesListBlock: {};
+  ArticleDetailBlock: {};
   ContentPublisherBlock: {
     article: {
       id: string;
@@ -942,6 +945,48 @@ export const config: Config<Props> = {
         );
       },
     },
+    ArticlesListBlock: {
+      fields: {},
+      defaultProps: {},
+      render: () => {
+        return (
+          <div className="py-8 px-6 bg-blue-50 border-2 border-blue-200 rounded-lg">
+            <div className="content-container">
+              <div className="text-center">
+                <h3 className="text-lg font-semibold text-blue-900 mb-2">📰 Articles List</h3>
+                <p className="text-sm text-blue-700 mb-4">
+                  The articles list is managed at the <strong>/articles</strong> route.
+                </p>
+                <p className="text-xs text-blue-600">
+                  This is a placeholder block. Articles are displayed on the dedicated /articles page.
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      },
+    },
+    ArticleDetailBlock: {
+      fields: {},
+      defaultProps: {},
+      render: () => {
+        return (
+          <div className="py-8 px-6 bg-green-50 border-2 border-green-200 rounded-lg">
+            <div className="content-container max-w-4xl">
+              <div className="text-center">
+                <h3 className="text-lg font-semibold text-green-900 mb-2">📄 Article Detail</h3>
+                <p className="text-sm text-green-700 mb-4">
+                  Article details are managed at <strong>/articles/[id]</strong> routes.
+                </p>
+                <p className="text-xs text-green-600">
+                  This is a placeholder block. Individual articles are displayed on their dedicated pages.
+                </p>
+              </div>
+            </div>
+          </div>
+        );
+      },
+    },
     ContentPublisherBlock: {
       fields: {
         article: {
@@ -1033,7 +1078,20 @@ export const config: Config<Props> = {
         }
 
         if (renderMode === "fullBody") {
-          return <ArticleBody articleId={article.id} />;
+          return (
+            <div className="py-8 px-6">
+              <div className="content-container max-w-4xl">
+                <article className="prose prose-lg prose-neutral max-w-none">
+                  <h1 className="mb-4 text-4xl md:text-5xl font-bold text-neutral-900 leading-tight tracking-tight">
+                    {article.title}
+                  </h1>
+                  <div className="[&_p]:!mb-6 [&_p]:!mt-0 [&_p]:text-neutral-700 [&_p]:leading-relaxed">
+                    <ArticleContent article={article} />
+                  </div>
+                </article>
+              </div>
+            </div>
+          );
         }
 
         // Default: card mode
