@@ -15,16 +15,10 @@ export default async function ArticlesPage() {
   });
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', padding: 40 }}>
-      <h1 style={{ marginBottom: 32 }}>Articles</h1>
+    <div className="content-container py-10">
+      <h1 className="text-4xl font-bold text-neutral-900 mb-8">Articles</h1>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-          gap: 24,
-        }}
-      >
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {articles.map((article) => (
           <ArticleCard
             key={article.id}
@@ -37,7 +31,7 @@ export default async function ArticlesPage() {
       </div>
 
       {articles.length === 0 && (
-        <p style={{ textAlign: 'center', color: '#666', marginTop: 40 }}>
+        <p className="text-center text-neutral-600 mt-10">
           No articles found.
         </p>
       )}

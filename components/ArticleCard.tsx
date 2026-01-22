@@ -23,61 +23,21 @@ export default function ArticleCard({
   return (
     <Link
       href={`/articles/${id}`}
-      style={{
-        textDecoration: 'none',
-        color: 'inherit',
-        display: 'block',
-      }}
+      className="block no-underline text-inherit"
     >
-      <div
-        style={{
-          border: '1px solid #e0e0e0',
-          borderRadius: 8,
-          overflow: 'hidden',
-          height: '100%',
-          cursor: 'pointer',
-          transition: 'transform 0.2s, box-shadow 0.2s',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.transform = 'translateY(-4px)';
-          e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.transform = 'translateY(0)';
-          e.currentTarget.style.boxShadow = 'none';
-        }}
-      >
+      <div className="border border-neutral-200 rounded-lg overflow-hidden h-full cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-lg">
         {showImage && imageUrl && (
           <div
-            style={{
-              width: '100%',
-              height: 200,
-              backgroundImage: `url(${imageUrl})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            }}
+            className="w-full h-48 bg-cover bg-center"
+            style={{ backgroundImage: `url(${imageUrl})` }}
           />
         )}
-        <div style={{ padding: 24 }}>
-          <h2
-            style={{
-              marginTop: 0,
-              marginBottom: 12,
-              fontSize: 20,
-              fontWeight: 600,
-            }}
-          >
+        <div className="p-6">
+          <h2 className="mt-0 mb-3 text-xl font-semibold text-neutral-900">
             {title}
           </h2>
           {displaySnippet && (
-            <p
-              style={{
-                color: '#666',
-                fontSize: 14,
-                lineHeight: 1.6,
-                margin: 0,
-              }}
-            >
+            <p className="text-neutral-600 text-sm leading-relaxed m-0">
               {displaySnippet.substring(0, 150)}
               {displaySnippet.length > 150 ? '...' : ''}
             </p>

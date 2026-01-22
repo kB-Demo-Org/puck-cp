@@ -39,15 +39,10 @@ export default async function ArticlePage({ params }: Props) {
   }
 
   return (
-    <div style={{ maxWidth: 800, margin: '0 auto', padding: 40 }}>
+    <div className="max-w-3xl mx-auto px-6 py-10">
       <Link
         href="/articles"
-        style={{
-          display: 'inline-block',
-          marginBottom: 24,
-          color: '#0070f3',
-          textDecoration: 'none',
-        }}
+        className="inline-block mb-6 text-blue-600 hover:text-blue-700 no-underline transition-colors"
       >
         ← Back to Articles
       </Link>

@@ -30,8 +30,10 @@ export const config: Config<Props> = {
         title: "Heading",
       },
       render: ({ title }) => (
-        <div style={{ padding: 64 }}>
-          <h1>{title}</h1>
+        <div className="py-16 px-6">
+          <h1 className="text-4xl md:text-5xl font-bold text-neutral-900 text-center">
+            {title}
+          </h1>
         </div>
       ),
     },
@@ -68,8 +70,8 @@ export const config: Config<Props> = {
       render: ({ article, renderMode }) => {
         if (!article) {
           return (
-            <div style={{ padding: 64, background: '#f5f5f5', borderRadius: 8 }}>
-              <p>No article selected. Select an article in the editor.</p>
+            <div className="p-16 bg-neutral-100 rounded-lg">
+              <p className="text-neutral-600 text-center">No article selected. Select an article in the editor.</p>
             </div>
           );
         }
@@ -81,8 +83,8 @@ export const config: Config<Props> = {
         // Render based on mode
         if (renderMode === "title") {
           return (
-            <div style={{ padding: 64 }}>
-              <h2 style={{ margin: 0, fontSize: 32, fontWeight: 700 }}>
+            <div className="py-16 px-6">
+              <h2 className="m-0 text-3xl font-bold text-neutral-900">
                 {article.title}
               </h2>
             </div>
@@ -91,15 +93,10 @@ export const config: Config<Props> = {
 
         if (renderMode === "link") {
           return (
-            <div style={{ padding: 64 }}>
+            <div className="py-16 px-6">
               <Link
                 href={`/articles/${article.id}`}
-                style={{
-                  fontSize: 24,
-                  fontWeight: 600,
-                  color: '#0070f3',
-                  textDecoration: 'none',
-                }}
+                className="text-2xl font-semibold text-blue-600 hover:text-blue-700 no-underline transition-colors"
               >
                 {article.title} →
               </Link>
@@ -109,17 +106,17 @@ export const config: Config<Props> = {
 
         if (renderMode === "preview") {
           return (
-            <div style={{ padding: 64 }}>
+            <div className="py-16 px-6">
               <Link
                 href={`/articles/${article.id}`}
-                style={{ textDecoration: 'none', color: 'inherit' }}
+                className="no-underline text-inherit"
               >
-                <div style={{ cursor: 'pointer' }}>
-                  <h2 style={{ marginTop: 0, marginBottom: 12, fontSize: 28, fontWeight: 700 }}>
+                <div className="cursor-pointer hover:opacity-80 transition-opacity">
+                  <h2 className="mt-0 mb-3 text-3xl font-bold text-neutral-900">
                     {article.title}
                   </h2>
                   {cleanSnippet && (
-                    <p style={{ color: '#666', fontSize: 16, lineHeight: 1.6, margin: 0 }}>
+                    <p className="text-neutral-600 text-base leading-relaxed m-0">
                       {cleanSnippet.substring(0, 200)}
                       {cleanSnippet.length > 200 ? '...' : ''}
                     </p>
@@ -136,7 +133,7 @@ export const config: Config<Props> = {
 
         // Default: card mode
         return (
-          <div style={{ padding: 64 }}>
+          <div className="py-16 px-6">
             <ArticleCard
               id={article.id}
               title={article.title}

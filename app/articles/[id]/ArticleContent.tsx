@@ -9,8 +9,8 @@ interface ArticleContentProps {
 
 export default function ArticleContent({ article }: ArticleContentProps) {
   return (
-    <article>
-      <h1 style={{ marginBottom: 24, fontSize: 36, fontWeight: 700 }}>
+    <article className="prose prose-neutral max-w-none">
+      <h1 className="mb-6 text-4xl font-bold text-neutral-900">
         {article.title}
       </h1>
       <ArticleRenderer article={article} />
