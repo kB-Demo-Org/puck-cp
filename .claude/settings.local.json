@@ -9,7 +9,8 @@
       "Bash(ls:*)",
       "WebFetch(domain:puckeditor.com)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(curl:*)"
     ]
   }
 }
