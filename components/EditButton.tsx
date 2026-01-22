@@ -11,7 +11,8 @@ export default function EditButton() {
     return null;
   }
 
-  const editUrl = `${pathname}/edit`;
+  // Handle root path specially, otherwise append /edit
+  const editUrl = pathname === '/' ? '/edit' : `${pathname}/edit`;
 
   return (
     <Link
