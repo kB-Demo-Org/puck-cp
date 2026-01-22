@@ -211,11 +211,11 @@ export const config: Config<Props> = {
 
         return (
           <div className={`${backgroundClasses[background]} py-20 px-6`}>
-            <div className={`content-container flex flex-col ${alignmentClasses[alignment]} gap-6 max-w-4xl`}>
+            <div className={`content-container flex flex-col ${alignmentClasses[alignment]} gap-6 max-w-6xl`}>
               <h1 className={`text-5xl md:text-6xl font-bold ${textColorClasses[background]} leading-tight`}>
                 {title}
               </h1>
-              <p className={`text-xl md:text-2xl ${descColorClasses[background]} leading-relaxed max-w-2xl`}>
+              <p className={`text-xl md:text-2xl ${descColorClasses[background]} leading-relaxed max-w-4xl`}>
                 {description}
               </p>
               {buttonText && buttonLink && (
