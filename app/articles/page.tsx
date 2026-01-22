@@ -1,6 +1,6 @@
 import { pantheonClient, COLLECTION_ID } from '@/lib/pantheon-client';
 import { getArticles } from '@pantheon-systems/pcc-react-sdk/server';
-import Link from 'next/link';
+import ArticleCard from '@/components/ArticleCard';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -25,29 +25,13 @@ export default async function ArticlesPage() {
         }}
       >
         {articles.map((article) => (
-          <Link
+          <ArticleCard
             key={article.id}
-            href={`/articles/${article.id}`}
-            style={{ textDecoration: 'none', color: 'inherit' }}
-          >
-            <div
-              style={{
-                border: '1px solid #e0e0e0',
-                borderRadius: 8,
-                padding: 24,
-                height: '100%',
-                cursor: 'pointer',
-                transition: 'transform 0.2s, box-shadow 0.2s',
-              }}
-            >
-              <h2 style={{ marginBottom: 12, fontSize: 20 }}>
-                {article.title}
-              </h2>
-              <p style={{ color: '#666', fontSize: 14 }}>
-                {article.body?.replace(/<[^>]*>/g, '').substring(0, 150)}...
-              </p>
-            </div>
-          </Link>
+            id={article.id}
+            title={article.title}
+            snippet={article.snippet}
+            imageUrl={article.metadata?.image as string | undefined}
+          />
         ))}
       </div>
 
