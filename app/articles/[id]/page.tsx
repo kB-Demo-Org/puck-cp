@@ -40,21 +40,6 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Header Navigation */}
-      <div className="border-b border-neutral-200 bg-white">
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <Link
-            href="/articles"
-            className="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 hover:text-neutral-900 no-underline transition-colors"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back to Articles
-          </Link>
-        </div>
-      </div>
-
       {/* Article Content */}
       <div className="max-w-4xl mx-auto px-6 py-12">
         <ArticleContent article={article} />
