@@ -1,5 +1,6 @@
 import { pantheonClient, COLLECTION_ID } from '@/lib/pantheon-client';
 import { getArticle, getArticles } from '@pantheon-systems/pcc-react-sdk/server';
+import ArticleContent from './ArticleContent';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
 
     return {
-      title: article.title,
-      description: article.body?.replace(/<[^>]*>/g, '').substring(0, 160),
+      title: article.title || 'Article',
+      description: article.snippet?.substring(0, 160) || '',
     };
   } catch {
     return { title: 'Article Not Found' };
@@ -51,13 +52,7 @@ export default async function ArticlePage({ params }: Props) {
         ← Back to Articles
       </Link>
 
-      <article>
-        <h1 style={{ marginBottom: 24 }}>{article.title}</h1>
-        <div
-          style={{ lineHeight: 1.6, fontSize: 16 }}
-          dangerouslySetInnerHTML={{ __html: article.body }}
-        />
-      </article>
+      <ArticleContent article={article} />
     </div>
   );
 }
