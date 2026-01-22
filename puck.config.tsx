@@ -770,7 +770,7 @@ export const config: Config<Props> = {
         return (
           <div className="py-8 px-6">
             <div className="content-container">
-              <blockquote className={`max-w-3xl border-l-4 border-primary-500 pl-6 ${alignmentClasses[alignment]}`}>
+              <blockquote className={`max-w-5xl border-l-4 border-primary-500 pl-6 ${alignmentClasses[alignment]}`}>
                 <p className="text-xl md:text-2xl text-neutral-700 leading-relaxed italic mb-4">
                   "{quote}"
                 </p>

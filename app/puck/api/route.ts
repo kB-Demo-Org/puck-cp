@@ -21,5 +21,10 @@ export async function POST(request: Request) {
   // Purge Next.js cache
   revalidatePath(payload.path);
 
+  // If updating article template, revalidate all article detail pages
+  if (payload.path === '/articles/template') {
+    revalidatePath('/articles/[id]', 'page');
+  }
+
   return NextResponse.json({ status: "ok" });
 }
