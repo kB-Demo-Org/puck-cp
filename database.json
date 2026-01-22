@@ -1,1 +1,209 @@
-{"/":{"root":{"props":{"title":"Haz"}},"content":[{"type":"HeadingBlock","props":{"title":"Edit this page by adding /edit to the end of the URL","id":"HeadingBlock-1694032984497"}},{"type":"ContentPublisherBlock","props":{"article":{"__typename":"Article","id":"1zfFHIHHRXhucVfyJc4hyhQTHT2HAXhobX3avZ2zPCyY","title":"The Hazers","siteId":"Hb5wmJiWkamV52CMeBn2","tags":null,"metadata":{"image":"https://cdn.content.pantheon.io/pcc-prod-user-uploads/6e641795-17d9-44a1-b73e-79ea07dc91e3","slug":"the-hazers"},"publishedDate":1761685024384,"publishingLevel":"PRODUCTION","contentType":"TREE_PANTHEON_V2","updatedAt":1761685024384,"previewActiveUntil":1761685621530,"snippet":"The **Hazers** are a gray and white team that originated in [](https://jellesmarbleruns.fandom.com/wiki/Marble_League_2018)[Marble League 2018](https://jellesmarbleruns.fandom.com/wiki/Marble_League_2018) and are currently represented by [](https://jelles"},"id":"ContentPublisherBlock-ecdbd93f-6547-4810-bf1b-338b07b51a1d"}},{"type":"ContentPublisherBlock","props":{"article":{"__typename":"Article","id":"1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA","title":"Marble League History","siteId":"Hb5wmJiWkamV52CMeBn2","tags":null,"metadata":{"image":"https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de","slug":"marble-league-history"},"publishedDate":1761747717125,"publishingLevel":"PRODUCTION","contentType":"TREE_PANTHEON_V2","updatedAt":1761747717125,"previewActiveUntil":1761748297075,"snippet":"The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"},"renderMode":"title","id":"ContentPublisherBlock-cb16bb1c-eff1-4121-8240-451b908f1048"}},{"type":"ContentPublisherBlock","props":{"article":{"__typename":"Article","id":"1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA","title":"Marble League History","siteId":"Hb5wmJiWkamV52CMeBn2","tags":null,"metadata":{"image":"https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de","slug":"marble-league-history"},"publishedDate":1761747717125,"publishingLevel":"PRODUCTION","contentType":"TREE_PANTHEON_V2","updatedAt":1761747717125,"previewActiveUntil":1761748297075,"snippet":"The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"},"renderMode":"link","id":"ContentPublisherBlock-9db6cd12-ef82-4472-a8d9-509287f30852"}},{"type":"ContentPublisherBlock","props":{"article":{"__typename":"Article","id":"1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA","title":"Marble League History","siteId":"Hb5wmJiWkamV52CMeBn2","tags":null,"metadata":{"image":"https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de","slug":"marble-league-history"},"publishedDate":1761747717125,"publishingLevel":"PRODUCTION","contentType":"TREE_PANTHEON_V2","updatedAt":1761747717125,"previewActiveUntil":1761748297075,"snippet":"The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"},"renderMode":"preview","id":"ContentPublisherBlock-2a0430af-a61c-4f79-979f-59e71a4db7ce"}},{"type":"ContentPublisherBlock","props":{"article":{"__typename":"Article","id":"1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA","title":"Marble League History","siteId":"Hb5wmJiWkamV52CMeBn2","tags":null,"metadata":{"image":"https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de","slug":"marble-league-history"},"publishedDate":1761747717125,"publishingLevel":"PRODUCTION","contentType":"TREE_PANTHEON_V2","updatedAt":1761747717125,"previewActiveUntil":1761748297075,"snippet":"The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"},"renderMode":"fullBody","id":"ContentPublisherBlock-4db8cf8f-9b61-46fc-90fc-99fa39527569"}}],"zones":{}}}
+{
+  "/": {
+    "root": {
+      "props": {
+        "title": "Haz"
+      }
+    },
+    "content": [
+      {
+        "type": "HeadingBlock",
+        "props": {
+          "title": "Edit this page by adding /edit to the end of the URL",
+          "id": "HeadingBlock-1694032984497"
+        }
+      },
+      {
+        "type": "ContentPublisherBlock",
+        "props": {
+          "article": {
+            "__typename": "Article",
+            "id": "1zfFHIHHRXhucVfyJc4hyhQTHT2HAXhobX3avZ2zPCyY",
+            "title": "The Hazers",
+            "siteId": "Hb5wmJiWkamV52CMeBn2",
+            "tags": null,
+            "metadata": {
+              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6e641795-17d9-44a1-b73e-79ea07dc91e3",
+              "slug": "the-hazers"
+            },
+            "publishedDate": 1761685024384,
+            "publishingLevel": "PRODUCTION",
+            "contentType": "TREE_PANTHEON_V2",
+            "updatedAt": 1761685024384,
+            "previewActiveUntil": 1761685621530,
+            "snippet": "The **Hazers** are a gray and white team that originated in [](https://jellesmarbleruns.fandom.com/wiki/Marble_League_2018)[Marble League 2018](https://jellesmarbleruns.fandom.com/wiki/Marble_League_2018) and are currently represented by [](https://jelles"
+          },
+          "id": "ContentPublisherBlock-ecdbd93f-6547-4810-bf1b-338b07b51a1d"
+        }
+      },
+      {
+        "type": "ContentPublisherBlock",
+        "props": {
+          "article": {
+            "__typename": "Article",
+            "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
+            "title": "Marble League History",
+            "siteId": "Hb5wmJiWkamV52CMeBn2",
+            "tags": null,
+            "metadata": {
+              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
+              "slug": "marble-league-history"
+            },
+            "publishedDate": 1761747717125,
+            "publishingLevel": "PRODUCTION",
+            "contentType": "TREE_PANTHEON_V2",
+            "updatedAt": 1761747717125,
+            "previewActiveUntil": 1761748297075,
+            "snippet": "The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"
+          },
+          "renderMode": "title",
+          "id": "ContentPublisherBlock-cb16bb1c-eff1-4121-8240-451b908f1048"
+        }
+      },
+      {
+        "type": "ContentPublisherBlock",
+        "props": {
+          "article": {
+            "__typename": "Article",
+            "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
+            "title": "Marble League History",
+            "siteId": "Hb5wmJiWkamV52CMeBn2",
+            "tags": null,
+            "metadata": {
+              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
+              "slug": "marble-league-history"
+            },
+            "publishedDate": 1761747717125,
+            "publishingLevel": "PRODUCTION",
+            "contentType": "TREE_PANTHEON_V2",
+            "updatedAt": 1761747717125,
+            "previewActiveUntil": 1761748297075,
+            "snippet": "The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"
+          },
+          "renderMode": "link",
+          "id": "ContentPublisherBlock-9db6cd12-ef82-4472-a8d9-509287f30852"
+        }
+      },
+      {
+        "type": "ContentPublisherBlock",
+        "props": {
+          "article": {
+            "__typename": "Article",
+            "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
+            "title": "Marble League History",
+            "siteId": "Hb5wmJiWkamV52CMeBn2",
+            "tags": null,
+            "metadata": {
+              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
+              "slug": "marble-league-history"
+            },
+            "publishedDate": 1761747717125,
+            "publishingLevel": "PRODUCTION",
+            "contentType": "TREE_PANTHEON_V2",
+            "updatedAt": 1761747717125,
+            "previewActiveUntil": 1761748297075,
+            "snippet": "The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"
+          },
+          "renderMode": "preview",
+          "id": "ContentPublisherBlock-2a0430af-a61c-4f79-979f-59e71a4db7ce"
+        }
+      },
+      {
+        "type": "ContentPublisherBlock",
+        "props": {
+          "article": {
+            "__typename": "Article",
+            "id": "1UMWz1pA83gqEgKfYvuFYJlqoWtDkZ8TyzBqb0rMKFPA",
+            "title": "Marble League History",
+            "siteId": "Hb5wmJiWkamV52CMeBn2",
+            "tags": null,
+            "metadata": {
+              "image": "https://cdn.content.pantheon.io/pcc-prod-user-uploads/6c2651cd-bf26-4943-9871-df4e96f4f9de",
+              "slug": "marble-league-history"
+            },
+            "publishedDate": 1761747717125,
+            "publishingLevel": "PRODUCTION",
+            "contentType": "TREE_PANTHEON_V2",
+            "updatedAt": 1761747717125,
+            "previewActiveUntil": 1761748297075,
+            "snippet": "The Marble League started out as the [](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League)[Knikkegen Marble League](https://jellesmarbleruns.fandom.com/wiki/Knikkegen_Marble_League), a marble sports competition founded by [](https://jellesm"
+          },
+          "renderMode": "fullBody",
+          "id": "ContentPublisherBlock-4db8cf8f-9b61-46fc-90fc-99fa39527569"
+        }
+      }
+    ],
+    "zones": {}
+  },
+  "/test-components": {
+    "root": {
+      "props": {
+        "title": "Component Test Page"
+      }
+    },
+    "content": [
+      {
+        "type": "HeroBlock",
+        "props": {
+          "title": "Testing Hero Block",
+          "description": "This is a test of the new HeroBlock component with Tailwind styling",
+          "buttonText": "View Articles",
+          "buttonLink": "/articles",
+          "alignment": "center",
+          "id": "HeroBlock-test-1"
+        }
+      },
+      {
+        "type": "TextBlock",
+        "props": {
+          "content": "This is a TextBlock component test with medium size and left alignment.",
+          "size": "base",
+          "alignment": "left",
+          "id": "TextBlock-test-1"
+        }
+      },
+      {
+        "type": "GridBlock",
+        "props": {
+          "columns": "3",
+          "gap": "md",
+          "id": "GridBlock-test-1"
+        }
+      },
+      {
+        "type": "ButtonBlock",
+        "props": {
+          "text": "Primary Button",
+          "link": "/articles",
+          "variant": "primary",
+          "size": "md",
+          "alignment": "center",
+          "id": "ButtonBlock-test-1"
+        }
+      },
+      {
+        "type": "ButtonBlock",
+        "props": {
+          "text": "Secondary Button",
+          "link": "/articles",
+          "variant": "secondary",
+          "size": "md",
+          "alignment": "center",
+          "id": "ButtonBlock-test-2"
+        }
+      },
+      {
+        "type": "ButtonBlock",
+        "props": {
+          "text": "Outline Button",
+          "link": "/articles",
+          "variant": "outline",
+          "size": "md",
+          "alignment": "center",
+          "id": "ButtonBlock-test-3"
+        }
+      }
+    ],
+    "zones": {}
+  }
+}
