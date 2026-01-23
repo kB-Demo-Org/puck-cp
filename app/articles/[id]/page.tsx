@@ -36,7 +36,7 @@ export default async function ArticlePage({ params }: Props) {
   }
 
   // Load the Puck template for article details
-  const templateData = getPage('/articles/template');
+  const templateData = await getPage('/articles/template');
 
   if (!templateData) {
     return notFound();

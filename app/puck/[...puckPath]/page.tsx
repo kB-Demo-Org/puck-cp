@@ -38,13 +38,13 @@ export default async function Page({
   const path = `/${puckPath.join("/")}`;
 
   // Check if this is an article detail route (e.g., /articles/[id])
-  let data = getPage(path);
+  let data = await getPage(path);
   let savePath = path; // Default save path
   let viewPath = path; // Default view path (for "View Page" button)
 
   if (!data && puckPath.length === 2 && puckPath[0] === 'articles') {
     // This is an article detail route, load the template instead
-    data = getPage('/articles/template');
+    data = await getPage('/articles/template');
     savePath = '/articles/template'; // Save to template, not specific article
     viewPath = path; // Keep original path for viewing the specific article
   }

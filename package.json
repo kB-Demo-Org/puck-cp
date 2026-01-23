@@ -11,6 +11,7 @@
   "dependencies": {
     "@pantheon-systems/pcc-react-sdk": "^5.1.1",
     "@puckeditor/core": "^0.21.0",
+    "@supabase/supabase-js": "^2.91.1",
     "@tailwindcss/postcss": "^4.1.18",
     "autoprefixer": "^10.4.23",
     "classnames": "^2.3.2",
@@ -25,6 +26,8 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "cross-env": "^10.1.0",
+    "dotenv": "^17.2.3",
+    "tsx": "^4.21.0",
     "typescript": "^5.5.4"
   }
 }

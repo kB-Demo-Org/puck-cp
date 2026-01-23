@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const data = getPage('/articles');
+  const data = await getPage('/articles');
 
   return {
     title: data?.root?.props?.title || 'Articles - Content Publisher',
@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ArticlesPage() {
-  const data = getPage('/articles');
+  const data = await getPage('/articles');
 
   if (!data) {
     return notFound();
