@@ -5,6 +5,7 @@ import ArticleCard from "@/components/ArticleCard";
 import ArticlesList from "@/app/articles/ArticlesList";
 import ArticleContent from "@/components/ArticleContent";
 import { stripMarkdown } from "@/lib/utils/stripMarkdown";
+import { ArticlesListBlockClient } from "@/components/ArticlesListBlockClient";
 
 type Props = {
   HeadingBlock: {
@@ -950,21 +951,7 @@ export const config: Config<Props> = {
       fields: {},
       defaultProps: {},
       render: () => {
-        return (
-          <div className="py-8 px-6 bg-blue-50 border-2 border-blue-200 rounded-lg">
-            <div className="content-container">
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-blue-900 mb-2">📰 Articles List</h3>
-                <p className="text-sm text-blue-700 mb-4">
-                  The articles list is managed at the <strong>/articles</strong> route.
-                </p>
-                <p className="text-xs text-blue-600">
-                  This is a placeholder block. Articles are displayed on the dedicated /articles page.
-                </p>
-              </div>
-            </div>
-          </div>
-        );
+        return <ArticlesListBlockClient />;
       },
     },
     ArticleDetailBlock: {
