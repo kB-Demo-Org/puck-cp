@@ -263,9 +263,9 @@ export const config: Config<Props> = {
       render: ({ columns, gap, puck }) => {
         const columnClasses = {
           "1": "grid-cols-1",
-          "2": "grid-cols-1 md:grid-cols-2",
-          "3": "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
-          "4": "grid-cols-1 md:grid-cols-2 lg:grid-cols-4",
+          "2": "grid-cols-1 sm:grid-cols-2",
+          "3": "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+          "4": "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4",
         };
 
         const gapClasses = {
@@ -276,8 +276,10 @@ export const config: Config<Props> = {
 
         return (
           <div className="py-8 px-6">
-            <div className={`content-container grid ${columnClasses[columns]} ${gapClasses[gap]}`}>
-              {puck.renderDropZone({ zone: "grid-items" })}
+            <div className="content-container">
+              <div className={`grid ${columnClasses[columns]} ${gapClasses[gap]}`}>
+                {puck.renderDropZone({ zone: "grid-items", style: { display: "contents" } })}
+              </div>
             </div>
           </div>
         );
@@ -1021,7 +1023,7 @@ export const config: Config<Props> = {
         // Render based on mode
         if (renderMode === "title") {
           return (
-            <div className="py-16 px-6">
+            <div>
               <h2 className="m-0 text-3xl font-bold text-neutral-900">
                 {article.title}
               </h2>
@@ -1031,7 +1033,7 @@ export const config: Config<Props> = {
 
         if (renderMode === "link") {
           return (
-            <div className="py-16 px-6">
+            <div>
               <Link
                 href={`/articles/${article.id}`}
                 className="text-2xl font-semibold text-blue-600 hover:text-blue-700 no-underline transition-colors"
@@ -1044,7 +1046,7 @@ export const config: Config<Props> = {
 
         if (renderMode === "preview") {
           return (
-            <div className="py-16 px-6">
+            <div>
               <Link
                 href={`/articles/${article.id}`}
                 className="no-underline text-inherit"
@@ -1067,7 +1069,7 @@ export const config: Config<Props> = {
 
         if (renderMode === "fullBody") {
           return (
-            <div className="py-8 px-6">
+            <div>
               <div className="content-container max-w-4xl">
                 <article className="prose prose-lg prose-neutral max-w-none">
                   <h1 className="mb-4 text-4xl md:text-5xl font-bold text-neutral-900 leading-tight tracking-tight">
@@ -1090,7 +1092,7 @@ export const config: Config<Props> = {
 
         // Default: card mode
         return (
-          <div className="py-16 px-6">
+          <div>
             <ArticleCard
               id={article.id}
               title={article.title}
