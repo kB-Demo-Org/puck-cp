@@ -110,6 +110,44 @@ This creates symlinks from the project's `node_modules` to the layer cache locat
 
 ---
 
+## CSS Build Dependencies
+
+### Issue: Cannot Find Module '@tailwindcss/postcss'
+
+**Symptoms:**
+```
+Error: Cannot find module '@tailwindcss/postcss'
+Require stack:
+- /layers/google.nodejs.yarn/yarn_modules/node_modules/next/dist/build/webpack/config/blocks/css/plugins.js
+```
+
+**Cause:**
+- CSS processing dependencies (Tailwind, PostCSS, Autoprefixer) were in `devDependencies`
+- Google Cloud Buildpacks may run `yarn install --production` which skips devDependencies
+- These packages are required at build time for CSS compilation
+
+**Solution:** Move CSS build tools to `dependencies`
+
+```json
+{
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18"
+  }
+}
+```
+
+**Status:** ✅ Fixed in commit `[pending]`
+
+**Why This Works:**
+- Build-time dependencies must be available in production builds
+- TypeScript and type definitions can remain in devDependencies (compile-time only)
+- Ensures CSS processing works in all deployment environments
+
+---
+
 ## Environment Variables
 
 ### Required Variables
@@ -232,6 +270,7 @@ When deployment fails, check in this order:
 |-------|-------|----------|
 | "Could not find a production build in the '.next' directory" | No build step ran | Add postinstall script |
 | "Symlink node_modules is invalid" | Next.js 16 Turbopack + symlinked modules | Downgrade to Next.js 15 |
+| "Cannot find module '@tailwindcss/postcss'" | CSS dependencies in devDependencies | Move to dependencies |
 | "Failed to fetch articles" | Missing environment variables | Set PCC credentials |
 | "Module not found" during build | Dependency issue | Check package.json, run `yarn install` |
 | Build timeout | Build takes too long | Optimize dependencies, check for infinite loops |
