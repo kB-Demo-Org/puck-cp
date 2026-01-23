@@ -110,6 +110,59 @@ This creates symlinks from the project's `node_modules` to the layer cache locat
 
 ---
 
+## Missing Middleware
+
+### Issue: Edit Routes Return 404
+
+**Symptoms:**
+- Visiting any page with `/edit` suffix shows Next.js 404 page
+- Header/navigation renders but content area shows "404 | This page could not be found"
+- Occurs both locally and on Pantheon
+
+**Cause:**
+- The `middleware.ts` file was missing from the project root
+- Puck's architecture requires middleware to rewrite `/edit` URLs to the `/puck/[...puckPath]` route
+- Without middleware, Next.js cannot find the edit routes
+
+**Solution:** Create `middleware.ts` in project root
+
+```typescript
+import { NextRequest, NextResponse } from "next/server";
+
+export const config = {
+  matcher: [
+    "/((?!api|_next/static|_next/image|favicon.ico).*)",
+  ],
+};
+
+export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // Block direct access to /puck routes
+  if (pathname.startsWith("/puck")) {
+    return NextResponse.rewrite(new URL("/404", request.url));
+  }
+
+  // Rewrite /edit URLs to the Puck editor route
+  if (pathname.endsWith("/edit")) {
+    const puckPath = pathname.replace(/\/edit$/, "");
+    return NextResponse.rewrite(new URL(`/puck${puckPath}`, request.url));
+  }
+
+  return NextResponse.next();
+}
+```
+
+**Status:** ✅ Fixed in commit `[pending]`
+
+**How It Works:**
+- Intercepts all requests ending in `/edit`
+- Rewrites them to `/puck/[...puckPath]` which loads the Puck editor
+- Blocks direct access to `/puck` routes for security
+- Allows static pages to remain separate from dynamic editor routes
+
+---
+
 ## CSS Build Dependencies
 
 ### Issue: Cannot Find Module '@tailwindcss/postcss'
@@ -271,6 +324,7 @@ When deployment fails, check in this order:
 | "Could not find a production build in the '.next' directory" | No build step ran | Add postinstall script |
 | "Symlink node_modules is invalid" | Next.js 16 Turbopack + symlinked modules | Downgrade to Next.js 15 |
 | "Cannot find module '@tailwindcss/postcss'" | CSS dependencies in devDependencies | Move to dependencies |
+| 404 on `/edit` routes | Missing middleware.ts | Create middleware for URL rewrites |
 | "Failed to fetch articles" | Missing environment variables | Set PCC credentials |
 | "Module not found" during build | Dependency issue | Check package.json, run `yarn install` |
 | Build timeout | Build takes too long | Optimize dependencies, check for infinite loops |
