@@ -1,0 +1,287 @@
+# Pantheon Deployment FAQ
+
+Common issues and solutions when deploying Next.js applications to Pantheon's infrastructure (Google Cloud Platform).
+
+## Table of Contents
+- [Build Issues](#build-issues)
+- [Turbopack Compatibility](#turbopack-compatibility)
+- [Node Modules & Caching](#node-modules--caching)
+- [Environment Variables](#environment-variables)
+- [Best Practices](#best-practices)
+
+---
+
+## Build Issues
+
+### Issue: "Could not find a production build in the '.next' directory"
+
+**Symptoms:**
+```
+error: Could not find a production build in the '.next' directory.
+Try building your app with 'next build'
+```
+
+**Cause:** Deployment platform runs `yarn install` then immediately `yarn start`, but never runs `yarn build`.
+
+**Solution:** Add `postinstall` script to automatically build after installing dependencies:
+
+```json
+{
+  "scripts": {
+    "postinstall": "next build"
+  }
+}
+```
+
+**Status:** ✅ Fixed in commit `617fc0c`
+
+---
+
+## Turbopack Compatibility
+
+### Issue: Turbopack Symlink Error on Google Cloud Buildpacks
+
+**Symptoms:**
+```
+Error [TurbopackInternalError]: Symlink node_modules is invalid,
+it points out of the filesystem root
+```
+
+**Cause:**
+- Next.js 16 uses Turbopack as the default bundler for production builds
+- Google Cloud Buildpacks installs node_modules to a custom location with symlinks:
+  ```
+  --modules-folder=/layers/google.nodejs.yarn/yarn_modules/node_modules
+  ```
+- Turbopack cannot handle symlinked node_modules that point outside the filesystem root
+
+**Attempted Solutions that DIDN'T Work:**
+1. ❌ `project.toml` with `GOOGLE_NODEJS_INSTALL_YARN_NO_MODULES_FOLDER=true` (ignored by buildpack)
+2. ❌ Environment variable `TURBOPACK=0` in Next.js 16 (no effect)
+3. ❌ `next.config.js` with `experimental.turbo: false` (not supported in Next.js 16)
+4. ❌ `--no-turbopack` flag (doesn't exist in Next.js 16)
+
+**Working Solution:** Downgrade to Next.js 15.x
+
+Next.js 15 uses Webpack as the default bundler for production builds (Turbopack is opt-in for dev mode only). Webpack handles symlinked node_modules correctly.
+
+```json
+{
+  "dependencies": {
+    "next": "15.5.9"
+  }
+}
+```
+
+**Status:** ✅ Fixed in commit `5378fb6`
+
+**Why Next.js 15:**
+- Webpack is stable and battle-tested with various build environments
+- No symlink issues on Google Cloud Platform
+- Compatible with all deployment platforms
+- Turbopack in Next.js 16 is still experimental for production
+- Security patches continue for Next.js 15.x
+
+---
+
+## Node Modules & Caching
+
+### Issue: Google Cloud Buildpack Custom Node Modules Location
+
+**Observation:**
+Google Cloud Buildpacks uses a custom modules folder location:
+```bash
+yarn install --modules-folder=/layers/google.nodejs.yarn/yarn_modules/node_modules
+```
+
+This creates symlinks from the project's `node_modules` to the layer cache location.
+
+**Why This Happens:**
+- Buildpacks cache dependencies in layers to speed up subsequent builds
+- Symlinks allow sharing cached modules across builds
+- This is a performance optimization for Google Cloud
+
+**Impact:**
+- ✅ Works fine with Webpack (Next.js 15)
+- ❌ Breaks with Turbopack (Next.js 16)
+- ⚠️ Some tools may have issues resolving dependencies through symlinks
+
+**Recommendation:** Use Next.js 15 until Turbopack better supports non-standard module locations.
+
+---
+
+## Environment Variables
+
+### Required Variables
+
+Set these in your Pantheon/Google Cloud deployment:
+
+```bash
+PCC_SITE_ID=your_pantheon_site_id
+PCC_TOKEN=your_pantheon_api_token
+PCC_COLLECTION_ID=your_collection_id
+```
+
+### project.toml Configuration
+
+Current minimal configuration for Pantheon deployments:
+
+```toml
+[[build.env]]
+name = "GOOGLE_NODEJS_RUN_BUILD"
+value = "true"
+
+[[build.env]]
+name = "NODE_ENV"
+value = "production"
+```
+
+**Note:** Additional environment variables for disabling custom modules folder or Turbopack are NOT needed when using Next.js 15.
+
+---
+
+## Best Practices
+
+### 1. Use Next.js 15 for Pantheon Deployments
+
+**Current Recommendation:** Next.js 15.5.9 (or latest 15.x patch)
+
+✅ **Pros:**
+- Stable Webpack builds work with all platforms
+- No symlink issues
+- Security patches still active
+- Proven compatibility with Google Cloud Buildpacks
+
+❌ **Avoid:** Next.js 16.x until Turbopack symlink handling improves
+
+### 2. Enable Standalone Output
+
+Configure `next.config.js` for optimized serverless/container deployments:
+
+```js
+module.exports = {
+  output: 'standalone',
+}
+```
+
+This creates an optimized build in `.next/standalone` with minimal dependencies.
+
+### 3. Test Locally with Docker
+
+Use the provided Dockerfile to replicate the production environment:
+
+```bash
+docker-compose build
+docker-compose up
+```
+
+This catches build issues before deploying to Pantheon.
+
+### 4. Postinstall Script
+
+Always include a postinstall script for automatic builds:
+
+```json
+{
+  "scripts": {
+    "postinstall": "next build"
+  }
+}
+```
+
+### 5. Security Updates
+
+Monitor Next.js security advisories and update regularly:
+- Check: https://nextjs.org/blog
+- Subscribe to GitHub security advisories
+- Run `yarn outdated` regularly
+
+---
+
+## Troubleshooting Checklist
+
+When deployment fails, check in this order:
+
+1. **Is Next.js version 15.x?**
+   - ✅ Yes → Continue
+   - ❌ No → Downgrade to 15.5.9
+
+2. **Does package.json have postinstall script?**
+   - ✅ Yes → Continue
+   - ❌ No → Add `"postinstall": "next build"`
+
+3. **Are environment variables set?**
+   - Check `PCC_SITE_ID`, `PCC_TOKEN`, `PCC_COLLECTION_ID`
+   - Verify in deployment platform dashboard
+
+4. **Does build work locally?**
+   - Run `yarn build` locally
+   - If it fails locally, fix code before deploying
+   - If it works locally but fails on Pantheon, check environment differences
+
+5. **Try Docker build**
+   - `docker-compose build`
+   - Replicates production environment
+   - Catches platform-specific issues
+
+---
+
+## Common Error Messages
+
+| Error | Cause | Solution |
+|-------|-------|----------|
+| "Could not find a production build in the '.next' directory" | No build step ran | Add postinstall script |
+| "Symlink node_modules is invalid" | Next.js 16 Turbopack + symlinked modules | Downgrade to Next.js 15 |
+| "Failed to fetch articles" | Missing environment variables | Set PCC credentials |
+| "Module not found" during build | Dependency issue | Check package.json, run `yarn install` |
+| Build timeout | Build takes too long | Optimize dependencies, check for infinite loops |
+
+---
+
+## Version History
+
+- **Next.js 16.1.4** (Initial attempt) - ❌ Turbopack symlink errors
+- **Next.js 15.1.6** (Downgraded) - ⚠️ Security vulnerability
+- **Next.js 15.5.9** (Current) - ✅ Stable, patched, working
+
+---
+
+## Future Considerations
+
+When considering Next.js 16 in the future:
+
+1. **Monitor Turbopack improvements**
+   - Check release notes for symlink handling fixes
+   - Test with Docker build before deploying
+
+2. **Alternative build methods**
+   - Consider using `output: 'export'` for static sites
+   - Evaluate other deployment platforms if Pantheon still has issues
+
+3. **Google Cloud Buildpack updates**
+   - Watch for buildpack updates that might change node_modules handling
+   - Test new buildpack versions in staging first
+
+---
+
+## Additional Resources
+
+- [Next.js Deployment Documentation](https://nextjs.org/docs/deployment)
+- [Google Cloud Buildpacks](https://github.com/GoogleCloudPlatform/buildpacks)
+- [Pantheon Documentation](https://docs.pantheon.io/)
+- [Next.js Security Advisories](https://github.com/vercel/next.js/security/advisories)
+
+---
+
+## Getting Help
+
+If you encounter issues not covered here:
+
+1. Check build logs for specific error messages
+2. Test with Docker locally first
+3. Verify environment variables are set correctly
+4. Review recent commits for breaking changes
+5. Consult DEPLOYMENT.md for platform-specific guidance
+
+**Last Updated:** 2026-01-23
+**Maintained By:** Development Team
