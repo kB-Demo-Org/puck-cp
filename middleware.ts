@@ -16,7 +16,12 @@ export const config = {
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Block direct access to /puck routes (should only be accessed via /edit rewrites)
+  // Allow access to /puck/api (needed for saving data)
+  if (pathname.startsWith("/puck/api")) {
+    return NextResponse.next();
+  }
+
+  // Block direct access to other /puck routes (should only be accessed via /edit rewrites)
   if (pathname.startsWith("/puck")) {
     return NextResponse.rewrite(new URL("/404", request.url));
   }

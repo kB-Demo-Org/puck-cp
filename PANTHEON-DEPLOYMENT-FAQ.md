@@ -153,13 +153,36 @@ export function middleware(request: NextRequest) {
 }
 ```
 
-**Status:** ✅ Fixed in commit `[pending]`
+**Status:** ✅ Fixed in commit `be92514`
 
 **How It Works:**
 - Intercepts all requests ending in `/edit`
 - Rewrites them to `/puck/[...puckPath]` which loads the Puck editor
-- Blocks direct access to `/puck` routes for security
+- Blocks direct access to `/puck` routes for security (except `/puck/api`)
 - Allows static pages to remain separate from dynamic editor routes
+
+**Important:** The middleware must allow `/puck/api` to pass through, otherwise the Publish button won't work. The correct order is:
+1. Check for `/puck/api` first - allow it
+2. Then block other `/puck` routes
+3. Finally handle `/edit` rewrites
+
+### Related Issue: Publish Button Doesn't Save Changes
+
+**Symptoms:**
+- Clicking "Publish" in Puck editor doesn't save changes
+- No error messages shown in the UI
+- Changes are lost when navigating away
+- Browser console shows 404 errors for `/puck/api`
+
+**Cause:**
+- Middleware blocking `/puck/api` endpoint
+- The initial middleware blocked ALL `/puck` routes without exception
+- Publish button POSTs to `/puck/api` which was being rewritten to 404
+
+**Solution:**
+Add exception for `/puck/api` before the general `/puck` block (see middleware code above)
+
+**Status:** ✅ Fixed in commit `[pending]`
 
 ---
 
@@ -325,6 +348,7 @@ When deployment fails, check in this order:
 | "Symlink node_modules is invalid" | Next.js 16 Turbopack + symlinked modules | Downgrade to Next.js 15 |
 | "Cannot find module '@tailwindcss/postcss'" | CSS dependencies in devDependencies | Move to dependencies |
 | 404 on `/edit` routes | Missing middleware.ts | Create middleware for URL rewrites |
+| Publish button doesn't save | Middleware blocking `/puck/api` | Allow `/puck/api` in middleware |
 | "Failed to fetch articles" | Missing environment variables | Set PCC credentials |
 | "Module not found" during build | Dependency issue | Check package.json, run `yarn install` |
 | Build timeout | Build takes too long | Optimize dependencies, check for infinite loops |
