@@ -1,0 +1,12 @@
+[[build.env]]
+name = "GOOGLE_NODEJS_RUN_BUILD"
+value = "true"
+
+[[build.env]]
+name = "NODE_ENV"
+value = "production"
+
+# Disable custom modules folder to avoid symlink issues
+[[build.env]]
+name = "GOOGLE_NODEJS_INSTALL_YARN_NO_MODULES_FOLDER"
+value = "true"
