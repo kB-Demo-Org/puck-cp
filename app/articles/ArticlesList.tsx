@@ -3,10 +3,10 @@
 import { useState, useMemo } from 'react';
 import ArticleCard from '@/components/ArticleCard';
 import { stripMarkdown } from '@/lib/utils/stripMarkdown';
-import type { Article } from '@pantheon-systems/pcc-react-sdk/server';
+import type { Article, ArticleWithoutContent } from '@pantheon-systems/pcc-react-sdk/server';
 
 interface ArticlesListProps {
-  articles: Article[];
+  articles: ArticleWithoutContent[];
 }
 
 export default function ArticlesList({ articles }: ArticlesListProps) {

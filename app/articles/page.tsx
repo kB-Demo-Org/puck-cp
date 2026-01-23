@@ -9,9 +9,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ArticlesPage() {
-  const articles = await getArticles(pantheonClient, {
-    collectionId: COLLECTION_ID,
-  });
+  const articles = await getArticles(pantheonClient);
 
   return (
     <div className="min-h-screen bg-white">

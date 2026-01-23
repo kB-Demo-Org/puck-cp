@@ -13,9 +13,7 @@ export async function GET(
   try {
     const { id } = await context.params;
 
-    const article = await getArticle(pantheonClient, id, {
-      collectionId: COLLECTION_ID,
-    });
+    const article = await getArticle(pantheonClient, id);
 
     return NextResponse.json(article);
   } catch (error) {

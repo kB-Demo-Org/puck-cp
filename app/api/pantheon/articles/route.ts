@@ -7,13 +7,11 @@ export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams;
     const search = searchParams.get('search') || '';
 
-    const articles = await getArticles(pantheonClient, {
-      collectionId: COLLECTION_ID,
-    });
+    const articles = await getArticles(pantheonClient);
 
     const filtered = search
       ? articles.filter((article) =>
-          article.title.toLowerCase().includes(search.toLowerCase())
+          article.title?.toLowerCase().includes(search.toLowerCase())
         )
       : articles;
 

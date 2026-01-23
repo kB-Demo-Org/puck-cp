@@ -10,7 +10,8 @@
       "WebFetch(domain:puckeditor.com)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(yarn run build:*)"
     ]
   }
 }

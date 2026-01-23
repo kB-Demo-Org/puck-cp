@@ -1,4 +1,5 @@
 import type { Config } from "@puckeditor/core";
+import React from "react";
 import Link from "next/link";
 import ArticleCard from "@/components/ArticleCard";
 import ArticlesList from "@/app/articles/ArticlesList";
@@ -128,7 +129,7 @@ export const config: Config<Props> = {
         alignment: "center",
       },
       render: ({ title, level, alignment }) => {
-        const HeadingTag = level as keyof JSX.IntrinsicElements;
+        const HeadingTag = level as React.ElementType;
 
         const levelClasses = {
           h1: "text-4xl md:text-5xl",
@@ -275,7 +276,7 @@ export const config: Config<Props> = {
         return (
           <div className="py-8 px-6">
             <div className={`content-container grid ${columnClasses[columns]} ${gapClasses[gap]}`}>
-              {puck.renderDropZone("grid-items")}
+              {puck.renderDropZone({ zone: "grid-items" })}
             </div>
           </div>
         );
@@ -624,14 +625,14 @@ export const config: Config<Props> = {
               <div className={`grid ${distributionClasses[distribution]} ${gapClasses[gap]}`}>
                 {columns === "2" ? (
                   <>
-                    <div>{puck.renderDropZone("column-1")}</div>
-                    <div>{puck.renderDropZone("column-2")}</div>
+                    <div>{puck.renderDropZone({ zone: "column-1" })}</div>
+                    <div>{puck.renderDropZone({ zone: "column-2" })}</div>
                   </>
                 ) : (
                   <>
-                    <div>{puck.renderDropZone("column-1")}</div>
-                    <div>{puck.renderDropZone("column-2")}</div>
-                    <div>{puck.renderDropZone("column-3")}</div>
+                    <div>{puck.renderDropZone({ zone: "column-1" })}</div>
+                    <div>{puck.renderDropZone({ zone: "column-2" })}</div>
+                    <div>{puck.renderDropZone({ zone: "column-3" })}</div>
                   </>
                 )}
               </div>
@@ -685,7 +686,7 @@ export const config: Config<Props> = {
         return (
           <div className="py-8 px-6">
             <div className={`${maxWidthClasses[maxWidth]} ${paddingClasses[padding]} mx-auto`}>
-              {puck.renderDropZone("container-content")}
+              {puck.renderDropZone({ zone: "container-content" })}
             </div>
           </div>
         );
@@ -736,7 +737,7 @@ export const config: Config<Props> = {
         return (
           <div className={`${backgroundClasses[background]} ${paddingYClasses[paddingY]} ${textColorClass}`}>
             <div className="content-container px-6">
-              {puck.renderDropZone("section-content")}
+              {puck.renderDropZone({ zone: "section-content" })}
             </div>
           </div>
         );
@@ -1086,7 +1087,13 @@ export const config: Config<Props> = {
                     {article.title}
                   </h1>
                   <div className="[&_p]:!mb-6 [&_p]:!mt-0 [&_p]:text-neutral-700 [&_p]:leading-relaxed">
-                    <ArticleContent article={article} />
+                    <p>{cleanSnippet}</p>
+                    <Link
+                      href={`/articles/${article.id}`}
+                      className="inline-block mt-6 text-primary-600 hover:text-primary-700 font-semibold"
+                    >
+                      Read full article →
+                    </Link>
                   </div>
                 </article>
               </div>

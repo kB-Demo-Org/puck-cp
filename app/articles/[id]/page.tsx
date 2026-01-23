@@ -13,9 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
 
   try {
-    const article = await getArticle(pantheonClient, id, {
-      collectionId: COLLECTION_ID,
-    });
+    const article = await getArticle(pantheonClient, id);
 
     return {
       title: article.title || 'Article',
@@ -32,9 +30,7 @@ export default async function ArticlePage({ params }: Props) {
   // Fetch the actual article
   let article;
   try {
-    article = await getArticle(pantheonClient, id, {
-      collectionId: COLLECTION_ID,
-    });
+    article = await getArticle(pantheonClient, id);
   } catch (error) {
     notFound();
   }
@@ -52,9 +48,7 @@ export default async function ArticlePage({ params }: Props) {
 
 export async function generateStaticParams() {
   try {
-    const articles = await getArticles(pantheonClient, {
-      collectionId: COLLECTION_ID,
-    });
+    const articles = await getArticles(pantheonClient);
     return articles.map((article) => ({ id: article.id }));
   } catch {
     return [];
