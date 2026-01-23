@@ -148,11 +148,9 @@ export const config: Config<Props> = {
         };
 
         return (
-          <div className="py-16 px-6">
-            <HeadingTag className={`${levelClasses[level]} ${alignmentClasses[alignment]} font-bold text-neutral-900`}>
-              {title}
-            </HeadingTag>
-          </div>
+          <HeadingTag className={`${levelClasses[level]} ${alignmentClasses[alignment]} font-bold text-neutral-900`}>
+            {title}
+          </HeadingTag>
         );
       },
     },
@@ -278,7 +276,7 @@ export const config: Config<Props> = {
           <div className="py-8 px-6">
             <div className="content-container">
               <div className={`grid ${columnClasses[columns]} ${gapClasses[gap]}`}>
-                {puck.renderDropZone({ zone: "grid-items", style: { display: "contents" } })}
+                {puck.renderDropZone({ zone: "grid-items", className: "grid-zone" })}
               </div>
             </div>
           </div>
@@ -343,13 +341,9 @@ export const config: Config<Props> = {
         };
 
         return (
-          <div className="py-8 px-6">
-            <div className="content-container max-w-3xl">
-              <p className={`${sizeClasses[size]} ${alignmentClasses[alignment]} ${colorClasses[color]} leading-relaxed whitespace-pre-wrap`}>
-                {content}
-              </p>
-            </div>
-          </div>
+          <p className={`${sizeClasses[size]} ${alignmentClasses[alignment]} ${colorClasses[color]} leading-relaxed whitespace-pre-wrap`}>
+            {content}
+          </p>
         );
       },
     },
@@ -409,15 +403,13 @@ export const config: Config<Props> = {
         };
 
         return (
-          <div className="py-6 px-6">
-            <div className={`content-container flex ${alignmentClasses[alignment]}`}>
-              <Link
-                href={link}
-                className={`inline-block font-semibold rounded-lg transition-all duration-200 ${variantClasses[variant]} ${sizeClasses[size]}`}
-              >
-                {text}
-              </Link>
-            </div>
+          <div className={`flex ${alignmentClasses[alignment]}`}>
+            <Link
+              href={link}
+              className={`inline-block font-semibold rounded-lg transition-all duration-200 ${variantClasses[variant]} ${sizeClasses[size]}`}
+            >
+              {text}
+            </Link>
           </div>
         );
       },
@@ -467,22 +459,18 @@ export const config: Config<Props> = {
         };
 
         return (
-          <div className="py-8 px-6">
-            <div className="content-container">
-              <figure className={`${sizeClasses[size]} ${alignmentClasses[alignment]} m-0`}>
-                <img
-                  src={imageUrl}
-                  alt={alt}
-                  className="w-full h-auto rounded-lg shadow-md"
-                />
-                {caption && (
-                  <figcaption className="mt-3 text-sm text-neutral-600 text-center italic">
-                    {caption}
-                  </figcaption>
-                )}
-              </figure>
-            </div>
-          </div>
+          <figure className={`${sizeClasses[size]} ${alignmentClasses[alignment]} m-0`}>
+            <img
+              src={imageUrl}
+              alt={alt}
+              className="w-full h-auto rounded-lg shadow-md"
+            />
+            {caption && (
+              <figcaption className="mt-3 text-sm text-neutral-600 text-center italic">
+                {caption}
+              </figcaption>
+            )}
+          </figure>
         );
       },
     },

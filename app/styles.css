@@ -80,4 +80,8 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+
+  .grid-zone {
+    display: contents;
+  }
 }
