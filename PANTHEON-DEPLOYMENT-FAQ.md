@@ -6,6 +6,7 @@ Common issues and solutions when deploying Next.js applications to Pantheon's in
 - [Build Issues](#build-issues)
 - [Turbopack Compatibility](#turbopack-compatibility)
 - [Node Modules & Caching](#node-modules--caching)
+- [Database Storage](#database-storage)
 - [Environment Variables](#environment-variables)
 - [Best Practices](#best-practices)
 
@@ -224,17 +225,66 @@ Require stack:
 
 ---
 
+## Database Storage
+
+### Issue: File-Based Storage Doesn't Work in Production
+
+**Symptoms:**
+- Pages return 404 errors even though they should exist
+- Publish button appears to work but changes don't persist after redeployment
+- Server logs show "database.json" not found
+
+**Cause:**
+- Pantheon (and most cloud platforms) use **ephemeral file systems**
+- Files written during runtime are lost when the container restarts
+- File systems are often **read-only** in production
+- Multi-instance deployments can't share a single file
+
+**Solution:** Use Supabase (PostgreSQL) for persistent database storage
+
+This application uses **Supabase** to store Puck page data. This is **required** for production deployments.
+
+**Setup Steps:**
+1. Create free Supabase account at [supabase.com](https://supabase.com)
+2. Create a new project
+3. Run SQL schema from [STORAGE-OPTIONS.md](./STORAGE-OPTIONS.md)
+4. Add Supabase environment variables (see below)
+5. Migrate existing data: `npx tsx scripts/migrate-to-supabase.ts`
+
+**Why Supabase:**
+- ✅ Free tier: 500MB storage, 2GB bandwidth
+- ✅ Works with all cloud platforms (Pantheon, Vercel, Netlify, etc.)
+- ✅ Automatic connection pooling
+- ✅ Built-in authentication support
+- ✅ Real-time subscriptions (future feature)
+
+**Status:** ✅ Implemented in commit `de34e7f`
+
+See [STORAGE-OPTIONS.md](./STORAGE-OPTIONS.md) for detailed setup instructions and alternative database options.
+
+---
+
 ## Environment Variables
 
 ### Required Variables
 
 Set these in your Pantheon/Google Cloud deployment:
 
+**Pantheon Content Publisher:**
 ```bash
 PCC_SITE_ID=your_pantheon_site_id
 PCC_TOKEN=your_pantheon_api_token
 PCC_COLLECTION_ID=your_collection_id
 ```
+
+**Supabase (Database - Required):**
+```bash
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_role_key
+```
+
+⚠️ **IMPORTANT**: Never commit the `SUPABASE_SERVICE_ROLE_KEY` to version control. It should only be set as an environment variable in your deployment platform.
 
 ### project.toml Configuration
 
